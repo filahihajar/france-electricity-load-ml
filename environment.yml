@@ -1,0 +1,18 @@
+name: ml-climat
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - pyarrow
+  - xarray
+  - netcdf4
+  - scikit-learn
+  - lightgbm
+  - pytorch-cpu  # or: pip install torch --index-url https://download.pytorch.org/whl/cpu
+  - shap
+  - matplotlib
+  - seaborn
+  - holidays
+  - jupyterlab
+  - ipykernel
