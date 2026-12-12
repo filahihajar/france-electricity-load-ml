@@ -18,18 +18,18 @@ Fair comparison under two protocols (LightGBM and MLP: mean of 5 seeds; hyper-pa
 MAPE on the 2018–2019 test. Simpler references (protocol B): baseline 5.71 %, linear regression 4.38 %,
 splines + Ridge 2.39 %, Random Forest 1.97 %, hybrid GAM + LightGBM 1.63 %.
 
-![protocols](figures/j3_protocoles.png)
+![protocols](figures/protocols.png)
 
 Key findings:
 - A small **neural network matches the physically-informed thesis GAM** without any hand-written threshold or trend,
   and is the **most stable** model across training windows. The GAM is excellent when its trend term is well anchored
   (B) but under-predicts the whole test period when the last training year is removed (A).
 - Tree ensembles cannot **extrapolate**: flat predictions beyond the coldest day seen, drift with the demand trend.
-  ![extrapolation](figures/j3_extrapolation.png)
+  ![extrapolation](figures/extrapolation.png)
 - A hybrid GAM + LightGBM (boosting on GAM residuals) brings **no robust gain** once its complexity is selected on a
   held-out year — a gain seen only on the test set would be test-set peeking.
 - **SHAP** and a single hand-trained ReLU neuron both rediscover the physical heating threshold (~15 °C).
-  ![SHAP](figures/j2_shap_thermosensibilite.png)
+  ![SHAP](figures/shap_thermosensitivity.png)
 - Differences of 0.1–0.2 points are of the order of seed-to-seed variability: compare with several seeds and protocols.
 
 ## Calendar break periods for any country
@@ -46,7 +46,10 @@ src/download_public.py   RTE éCO2mix (Licence Ouverte) + ERA5 via Open-Meteo (C
 src/prepare_data.py      daily features: smoothed temperatures, heating/cooling degrees, calendar, breaks
 src/breaks.py            calendar break periods (rules + data-driven discovery)
 R/gam_these.R            thesis GAM formula, estimated with mgcv
-notebooks/               03 calendar breaks (benchmark notebook GAM vs LightGBM/RF/MLP + SHAP: coming soon)
+experiments/01_linear_splines.py        baselines, linear regression, GAM-like splines + Ridge (time-series CV)
+experiments/02_trees_boosting_shap.py   thesis GAM vs Random Forest, LightGBM, GAM+LightGBM hybrid, SHAP
+experiments/03_neural_networks.py       PyTorch: hand-coded neuron, MLP ensemble, extrapolation, protocols A/B
+notebooks/03_ruptures_calendaires.ipynb calendar-break analysis
 figures/                 generated figures
 ```
 
@@ -57,6 +60,9 @@ conda env create -f environment.yml && conda activate ml-climat
 python src/download_public.py      # ~10-30 min (free ERA5 API, cached per city)
 python src/prepare_data.py
 Rscript R/gam_these.R              # needs R + mgcv
+python experiments/01_linear_splines.py
+python experiments/02_trees_boosting_shap.py
+python experiments/03_neural_networks.py   # ~5 min on CPU
 jupyter lab notebooks/03_ruptures_calendaires.ipynb
 ```
 
