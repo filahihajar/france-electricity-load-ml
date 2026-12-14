@@ -1,3 +1,13 @@
 data/
 __pycache__/
 .ipynb_checkpoints/
+
+# Private French course material (kept local, never pushed)
+notebooks/01_jour1_bases_ml.ipynb
+notebooks/02_jour2_arbres_boosting_shap.ipynb
+notebooks/04_jour3_reseaux_neurones.ipynb
+notebooks/make_jour*.py
+notebooks/make_ruptures.py
+figures/j1_*.png
+figures/j2_*.png
+figures/j3_*.png
